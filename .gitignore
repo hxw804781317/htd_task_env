@@ -1,3 +1,5 @@
 .venv
 .conemu
 /*.rar
+/scripts/build
+/scripts/env.egg-info
