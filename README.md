@@ -21,7 +21,7 @@ python --version && arm-none-eabi-gcc --version && scons --version
 | ConEmu     | `ConEmu/`，230724                            | 终端，默认任务 `{htd-env}`                       |
 | Python     | `python-3.11.9-amd64/`，3.11.9               | 运行脚本，`.venv` 内含 SCons 4.11.1              |
 | ARM GCC    | `toolchain/arm_gcc/mingw/bin/`，10.3-2021.10 | `arm-none-eabi-gcc/g++/ar/objcopy/size`          |
-| 命令行工具 | `bin/`                                       | Make 3.81、AStyle 3.1、ADB 1.0.40、MSYS、kconfig |
+| 命令行工具 | `bin/`                                       | Make 3.81、AStyle 3.1、ADB 1.0.40、MSYS 工具（grep/sed/find/tar/gzip/diff/less 等）、kconfig |
 
 `requirements.txt` 是完整依赖清单，首次启动不会全装；需要时 `pip install -r requirements.txt`。
 
@@ -45,7 +45,7 @@ if os.getenv('ENV_EXEC_PATH'):
 `CROSS_TOOL` 和 `EXEC_PATH` 必须同时有，只改前者会报错。然后：
 
 ```bat
-cd /d D:\github-open\htd_task\example\stm32xxx\stm32f411xx
+cd /d D:\htd_task\example\stm32xxx\stm32f411xx
 scons
 ```
 
