@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <key name="Software">
 	<key name="ConEmu">
-		<key name=".Vanilla" modified="2026-11-19 19:05:40" build="230724">
+		<key name=".Vanilla" modified="2026-11-27 23:13:07" build="230724">
 			<value name="StartType" type="hex" data="02"/>
 			<value name="CmdLine" type="string" data=""/>
 			<value name="StartTasksFile" type="string" data=""/>
@@ -245,10 +245,10 @@
 			<value name="Cascaded" type="hex" data="01"/>
 			<value name="IntegralSize" type="hex" data="00"/>
 			<value name="WindowMode" type="dword" data="0000051f"/>
-			<value name="ConWnd X" type="long" data="781"/>
-			<value name="ConWnd Y" type="long" data="58"/>
+			<value name="ConWnd X" type="long" data="74"/>
+			<value name="ConWnd Y" type="long" data="69"/>
 			<value name="LastMonitor" type="string" data="0,0,2560,1540"/>
-			<value name="ConWnd Width" type="dword" data="00000082"/>
+			<value name="ConWnd Width" type="dword" data="000000a4"/>
 			<value name="ConWnd Height" type="dword" data="0000002e"/>
 			<value name="16bit Height" type="ulong" data="0"/>
 			<value name="Language" type="string" data="en"/>

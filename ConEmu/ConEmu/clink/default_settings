@@ -1,0 +1,7 @@
+# htd-env Clink defaults
+# Loaded automatically from the Clink binaries directory before user settings.
+
+clink.default_bindings            = windows
+history.save                      = True
+history.max_lines                 = 10000
+match.expand_envvars              = True

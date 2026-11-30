@@ -19,6 +19,7 @@ python --version && arm-none-eabi-gcc --version && scons --version
 | 组件       | 位置 / 版本                                  | 用途                                             |
 | ---------- | -------------------------------------------- | ------------------------------------------------ |
 | ConEmu     | `ConEmu/`，230724                            | 终端，默认任务 `{htd-env}`                       |
+| Clink      | `ConEmu/ConEmu/clink/`，1.9.37                 | 命令行历史、Tab 自动补全                         |
 | Python     | `python-3.11.9-amd64/`，3.11.9               | 运行脚本，`.venv` 内含 SCons 4.11.1              |
 | ARM GCC    | `toolchain/arm_gcc/mingw/bin/`，10.3-2021.10 | `arm-none-eabi-gcc/g++/ar/objcopy/size`          |
 | 命令行工具 | `bin/`                                       | Make 3.81、AStyle 3.1、ADB 1.0.40、MSYS 工具（grep/sed/find/tar/gzip/diff/less 等）、kconfig |
@@ -30,6 +31,28 @@ python --version && arm-none-eabi-gcc --version && scons --version
 会话内自动设置 `ENV_ROOT`、`ENV_EXEC_PATH`、`ENV_CC=gcc`，把 `bin` 和 ARM GCC 前置到 `PATH`，并激活 `.venv`。因此 `python`、`scons`、`menuconfig` 可直接用。
 
 这些变量只在 ConEmu 窗口内有效；普通 `cmd` 里没有 `ENV_ROOT`，不要直接跑 `menuconfig`。
+
+## 命令行历史与补全
+
+ConEmu 已启用 Clink，`history` 命令和 Tab 补全在 `{htd-env}` 窗口内可直接使用。
+
+```bat
+rem 查看全部历史
+history
+rem 只看最近 20 条
+history 20
+rem 清空历史
+history clear
+rem 删除第 3 条
+history delete 3
+rem 查看全部用法
+history --help
+```
+
+- Tab：补全命令、文件、目录和环境变量；候选不唯一时重复按 Tab 循环选择，候选较多时会列出列表。
+- `bin/history.cmd` 是兜底入口：Clink 正常注入时用 Clink 自带的 `history` 别名，注入失败时仍能查询历史。
+- 历史默认跨会话保存，文件在 `%LOCALAPPDATA%\clink\clink_history`，不写入仓库，也不改系统环境变量。
+- 修改 Clink 配置或替换 `ConEmu/ConEmu/clink/` 后，需要关闭并重新打开 ConEmu 窗口才会重新注入。
 
 ## 配合 htd_task
 

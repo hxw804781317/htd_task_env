@@ -1,15 +1,18 @@
-﻿You may try "Clink" - bash style autocomplete
-Download and unpack files to this folder
+﻿Clink 1.9.37.7ac257
+===================
 
-https://chrisant996.github.io/clink/
+This directory contains the portable Clink runtime used by ConEmu for the
+htd-env cmd prompt.
 
-Note! Clink distribution has subfolders.
-Unpack all the files (without subfolder) into %ConEmuBaseDir%\clink.
-This folder already created by ConEmu installer and contains Readme.txt.
+- `clink.bat` / `clink_x64.exe` / `clink_dll_x64.dll`: cmd.exe line editing.
+- `history`: lists the persistent command history (alias for `clink history`).
+- Tab: completes commands, paths, directories, and environment variables.
+- History file: `%LOCALAPPDATA%\clink\clink_history`.
+- `default_settings`: Windows-style Tab cycling, persistent history, env-var expansion.
 
-If you install clink in any other folder,
-ConEmu will not be able to control clink
-loading from ConEmu's settings dialog:
+ConEmu reads this directory through its "Use clink in prompt" setting
+(`UseClink=01` in `ConEmu/ConEmu.xml`).  No registry changes and no system
+environment variables are required.
 
-Settings -> Features -> Use clink in prompt
-https://conemu.github.io/en/SettingsFeatures.html
+Upstream: https://github.com/chrisant996/clink
+License: MIT (see LICENSE).
