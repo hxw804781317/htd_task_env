@@ -70,8 +70,11 @@ def mk_config(filename):
                     config_fd.write('#define %s 1\n' % setting[0]);
                 else:
                     config_fd.write('#define %s %s\n' % (setting[0], re.findall(r"^.*?=(.*)$", line)[0]));
+    if os.path.isfile('version.h'):
+        config_fd.write('\n#include "version.h"\n');
     if os.path.isfile('htd_config_project.h'):
         config_fd.write('\n#include "htd_config_project.h"\n');
+    
     config_fd.write('\n');
     config_fd.write('#endif /*_HTD_CONFIG_H_*/\n');
     config_fd.close();
