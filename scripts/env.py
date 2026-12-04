@@ -19,6 +19,7 @@ def init_argparse():
     parser.add_argument('-v', '--version', action='version', version=__version__)
     #cmd_system.add_parser(subs)
     cmd_menuconfig.add_parser(subs)
+    cmd_flash.add_parser(subs)
     return parser
 
 
@@ -73,8 +74,9 @@ def export_environment_variable():
     Export('bsp_root')  
 
 
-def exec_arg(arg):
-    export_environment_variable()
+def exec_arg(arg, export_env=True):
+    if export_env:
+        export_environment_variable()
     init_logger(get_env_root())
     sys.argv.insert(1, arg)
     parser = init_argparse()
@@ -83,6 +85,17 @@ def exec_arg(arg):
 
 
 def main():
+    # flash 不依赖 BSP 目录，也不要求当前路径是纯英文
+    if len(sys.argv) > 1 and sys.argv[1] == 'flash':
+        init_logger(get_env_root())
+        parser = init_argparse()
+        args = parser.parse_args()
+        if not vars(args):
+            parser.print_help()
+        else:
+            args.func(args)
+        return
+
     export_environment_variable()
     init_logger(get_env_root())
     parser = init_argparse()
@@ -94,6 +107,11 @@ def main():
 
 def menuconfig():
     exec_arg('menuconfig')
+
+
+def flash():
+    # 烧录不依赖 BSP 目录，也不限制当前目录必须是纯英文路径
+    exec_arg('flash', export_env=False)
 
 if __name__ == '__main__':
     main()

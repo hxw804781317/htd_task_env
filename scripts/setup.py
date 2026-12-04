@@ -28,6 +28,8 @@ setup(
         'console_scripts': [
             'htd-env=env.env:main',
             'menuconfig=env.env:menuconfig',
+            'flash=env.env:flash',
+            'htd-flash=env.env:flash',
             'system=env.env:system',
         ]
     },

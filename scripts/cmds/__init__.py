@@ -1,5 +1,5 @@
 # -*- coding:utf-8 -*-
-__all__ = ['cmd_menuconfig']
+__all__ = ['cmd_menuconfig', 'cmd_flash']
 
 try:
     import requests
